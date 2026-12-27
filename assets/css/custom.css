@@ -32,6 +32,22 @@ body {
   color: var(--color-primary-400);
 }
 
+/* Mark links in running text; the accent color appears on hover. */
+.article-content :is(p, li, td, figcaption) a:not(.footnote-ref):not(.footnote-backref):not(.article-lightbox-trigger) {
+  text-decoration: underline;
+  text-decoration-color: rgb(100 116 139 / 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.article-content :is(p, li, td, figcaption) a:not(.footnote-ref):not(.footnote-backref):not(.article-lightbox-trigger):hover {
+  text-decoration-color: currentColor;
+}
+
+.article-content :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
 .prose figcaption {
   text-align: center;
 }

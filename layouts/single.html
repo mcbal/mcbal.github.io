@@ -37,7 +37,7 @@
         {{ end }}
       {{ end }}
 
-      <h1 class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>
+      <h1 class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} text-4xl font-bold tracking-tight text-balance text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>
         {{/* Inline icon before title if specified */}}
         {{ if $cover }}
           {{ $icon_config := .Params.cover.icon | default (dict) }}
@@ -52,16 +52,16 @@
                     {{ partial "components/icon.html" (dict "name" $icon_config.name "attributes" "class=\"w-full h-full\"") }}
                   </span>
                 {{ end }}
-                <span>{{- .Title -}}</span>
+                <span>{{- partial "functions/nowrap_title" .Title -}}</span>
               </span>
             {{ else }}
-              {{- .Title -}}
+              {{- partial "functions/nowrap_title" .Title -}}
             {{ end }}
           {{ else }}
-            {{- .Title -}}
+            {{- partial "functions/nowrap_title" .Title -}}
           {{ end }}
         {{ else }}
-          {{- .Title -}}
+          {{- partial "functions/nowrap_title" .Title -}}
         {{ end }}
       </h1>
 

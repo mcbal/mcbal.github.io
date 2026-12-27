@@ -57,7 +57,7 @@ sections:
         folders:
           - blog
         exclude_featured: false
-      count: 3
+      count: 6
       order: desc
       archive:
         enable: true

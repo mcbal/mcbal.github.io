@@ -87,7 +87,7 @@ hugoblox:
     # Menu alignment
     align: center                       # left | center | right
     # Feature toggles
-    search: true
+    search: false
     theme_toggle: false
     theme_picker: false
     language_switcher: false
@@ -114,7 +114,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   copyright:
     # Copyright notice - supports {year}, {name}, {license} placeholders
-    notice: "© 2020-2026 Matthias Bal"
+    notice: "© 2020-2027 Matthias Bal"
     license:
       type: cc                          # cc | custom
       allow_derivatives: false

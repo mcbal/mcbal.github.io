@@ -1,0 +1,2 @@
+{{- /* Keep hyphenated compounds such as "Spin-Model" on one line. Input: title string. */ -}}
+{{- return (replaceRE `(\w+(?:-\w+)+)` `<span class="whitespace-nowrap">$1</span>` (. | htmlEscape) | safeHTML) -}}

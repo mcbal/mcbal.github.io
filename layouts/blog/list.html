@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $graph := site.Data.blog_graph }}
+{{ $graph := hugo.Data.blog_graph }}
 <div class="max-w-prose mx-auto flex justify-center">
   <article class="prose prose-slate lg:prose-xl dark:prose-invert">
     <h1 id="blog-map-title" class="lg:text-6xl">{{ .Title }}</h1>
@@ -47,7 +47,7 @@
           {{ end }}
           <div class="blog-map-card-content">
             <span class="blog-map-meta">{{ $node.stage }}</span>
-            <h2>{{ .Title }}</h2>
+            <h2>{{ partial "functions/nowrap_title" .Title }}</h2>
             <p>{{ $node.note }}</p>
             <span class="blog-map-updated">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
           </div>
@@ -82,7 +82,7 @@
   {{/* Keep newly published posts reachable before they are placed in the curated map. */}}
   {{ $mapped := slice }}{{ range $graph.nodes }}{{ with .post }}{{ $mapped = $mapped | append . }}{{ end }}{{ end }}
   {{ $others := slice }}{{ range .RegularPages }}{{ if not (in $mapped .File.ContentBaseName) }}{{ $others = $others | append . }}{{ end }}{{ end }}
-  {{ with $others }}<aside class="blog-map-more"><h2>More posts</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></aside>{{ end }}
+  {{ with $others }}<aside class="blog-map-more"><h2>More posts</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ partial "functions/nowrap_title" .Title }}</a></li>{{ end }}</ul></aside>{{ end }}
 </section>
 {{ with resources.Get "css/blog-map.css" }}
   {{ $css := . | minify | fingerprint }}
